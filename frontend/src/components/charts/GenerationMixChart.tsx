@@ -16,9 +16,29 @@ interface ChartProps {
 export function GenerationMixChart({ data }: ChartProps) {
   return (
     <div className="bg-bg-card border border-border rounded-lg p-5 h-[350px] shadow-sm flex flex-col">
-      <h3 className="text-text-primary text-sm font-semibold mb-4 uppercase tracking-wide">
-        Mix Energético (MWmed)
-      </h3>
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-text-primary text-sm font-semibold uppercase tracking-wide">
+          Mix Energético (MWmed)
+        </h3>
+        <div className="flex space-x-4">
+          <div className="flex items-center space-x-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#3b82f6]" />
+            <span className="text-[11px] text-text-secondary font-bold uppercase">Hidráulica</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f97316]" />
+            <span className="text-[11px] text-text-secondary font-bold uppercase">Térmica</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#06b6d4]" />
+            <span className="text-[11px] text-text-secondary font-bold uppercase">Eólica</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]" />
+            <span className="text-[11px] text-text-secondary font-bold uppercase">Solar</span>
+          </div>
+        </div>
+      </div>
       <div className="flex-grow w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
@@ -84,7 +104,7 @@ export function GenerationMixChart({ data }: ChartProps) {
             />
             <Area type="monotone" dataKey="thermal" stackId="1" stroke="#f97316" fill="url(#colorThermal)" name="Térmica" />
             <Area type="monotone" dataKey="wind" stackId="1" stroke="#06b6d4" fill="url(#colorWind)" name="Eólica" />
-            <Area type="monotone" dataKey="solar" stackId="1" stroke="#eab308" fill="url(#colorSolar)" name="Solar" />
+            <Area type="monotone" dataKey="photovoltaic" stackId="1" stroke="#eab308" fill="url(#colorSolar)" name="Solar" />
             <Area type="monotone" dataKey="hydraulic" stackId="1" stroke="#3b82f6" fill="url(#colorHydraulic)" name="Hidráulica" />
           </AreaChart>
         </ResponsiveContainer>
