@@ -21,7 +21,7 @@ export function FilterSelect({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
-          className="appearance-none bg-bg-surface border border-border hover:border-border-hover text-text-primary text-sm rounded-md py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="appearance-none bg-bg-surface border border-border hover:border-border-hover text-text-primary text-sm rounded-md py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>

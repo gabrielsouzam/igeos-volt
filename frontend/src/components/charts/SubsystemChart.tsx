@@ -66,8 +66,8 @@ export function SubsystemsChart({ data }: ChartProps) {
                       let color = item.fill;
                       let name = item.name;
                       if (item.dataKey === 'interchange') {
-                        color = item.value < 0 ? '#10b981' : '#ef4444';
-                        name = item.value < 0 ? 'Exporta (Saída)' : 'Importa (Entrada)';
+                        color = item.value >= 0 ? '#10b981' : '#ef4444';
+                        name = item.value >= 0 ? 'Exporta (Excedente)' : 'Importa (Déficit)';
                       }
                       const formatted = Math.round(parseFloat(item.value)).toLocaleString('pt-BR');
                       return (
@@ -87,8 +87,8 @@ export function SubsystemsChart({ data }: ChartProps) {
               name="Intercâmbio Líquido"
               shape={(props: any) => {
                 const { interchange } = props.payload;
-                const fill = interchange < 0 ? '#10b981' : '#ef4444';
-                return <Rectangle {...props} fill={fill} radius={[4, 4, 0, 0]} />;
+                const fill = interchange >= 0 ? '#10b981' : '#ef4444';
+                return <Rectangle {...props} fill={fill} radius={interchange >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4]} />;
               }}
             />
           </BarChart>
